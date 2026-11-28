@@ -1,190 +1,351 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#183d32">
+<meta name="theme-color" content="#173d32">
 <title>Bolivia English Trip</title>
 <style>
+:root {
+  --green:#173d32;
+  --green2:#285b47;
+  --cream:#f5efdf;
+  --gold:#e9b94f;
+  --ink:#24352e;
+  --white:#fffdf7;
+  --muted:#718078;
+}
 *{box-sizing:border-box}
 body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f5f3e9;
- color:#20372e;
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:system-ui,-apple-system,sans-serif;
 }
+button{font:inherit;cursor:pointer}
+.app{max-width:650px;margin:auto;min-height:100vh;padding-bottom:90px}
 header{
- background:#183d32;
- color:white;
- padding:24px 20px;
- border-radius:0 0 25px 25px;
+  background:var(--green);
+  color:white;
+  padding:23px 19px 25px;
+  border-radius:0 0 26px 26px;
 }
-.brand{font-size:12px;letter-spacing:3px;color:#e9d48c}
-h1{font-size:30px;margin:14px 0 8px}
-header p{color:#dce8dc;font-size:14px}
-main{padding:20px;max-width:520px;margin:auto}
-.stats{display:flex;gap:10px;margin:15px 0}
+.topline{display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:900;letter-spacing:1px;font-size:19px}
+.logo span{color:var(--gold)}
+.tagline{font-size:11px;color:#d5dfd4;margin-top:4px}
+.stats{display:flex;gap:9px;margin-top:21px}
 .stat{
- flex:1;background:white;padding:14px 8px;
- border-radius:15px;text-align:center;
- box-shadow:0 2px 10px #00000008;
+  flex:1;background:#ffffff17;border:1px solid #ffffff20;
+  border-radius:13px;padding:10px;text-align:center;
 }
-.stat strong{display:block;font-size:22px}
-.stat small{color:#777}
+.stat strong{display:block;font-size:19px;color:var(--gold)}
+.stat small{font-size:10px;color:#e2e8df}
+main{padding:17px}
+.section-title{font-size:21px;font-weight:900;margin:8px 0 4px}
+.sub{font-size:13px;color:var(--muted);margin:0 0 17px}
+.hero{
+  background:linear-gradient(140deg,#285b47,#173d32);
+  border-radius:20px;color:white;padding:20px;
+  position:relative;overflow:hidden;margin-bottom:19px;
+}
+.hero:after{
+  content:"🏔️";position:absolute;right:13px;bottom:5px;
+  font-size:75px;opacity:.7;
+}
+.hero small{color:#e8c878;font-weight:800;letter-spacing:2px}
+.hero h2{font-size:25px;line-height:1.15;margin:9px 0;max-width:75%}
+.hero p{font-size:12px;color:#e2e9df;max-width:72%}
+.primary{
+  background:var(--gold);color:#24352e;border:0;
+  border-radius:11px;padding:11px 16px;font-weight:900;
+}
 .card{
- background:white;padding:20px;border-radius:20px;
- margin:15px 0;box-shadow:0 3px 14px #0000000a;
+  background:var(--white);border:1px solid #e7e0d1;
+  border-radius:17px;padding:15px;margin-bottom:12px;
 }
-button{
- border:0;border-radius:12px;padding:14px;
- font-size:15px;font-weight:bold;cursor:pointer;
+.row{display:flex;align-items:center;gap:12px}
+.row.between{justify-content:space-between}
+.destination-icon{
+  width:57px;height:57px;border-radius:15px;
+  display:grid;place-items:center;font-size:29px;
+  background:#e9eddf;flex-shrink:0;
 }
-.primary{background:#d8b85f;color:#20372e;width:100%}
-.option{
- display:block;width:100%;margin:10px 0;
- background:#f2f2ec;color:#20372e;
- border:2px solid transparent;text-align:left;
+.card h3{font-size:15px;margin:0 0 4px}
+.card p{font-size:12px;color:var(--muted);margin:0}
+.small-btn{
+  border:0;background:var(--green);color:white;
+  padding:9px 12px;border-radius:9px;font-size:12px;
+  font-weight:800;
 }
-.option.selected{border-color:#c5a54c}
-.option:disabled{opacity:1}
-.progress{
- height:9px;background:#e7e7dc;
- border-radius:20px;overflow:hidden;
+.tabs{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:650px;background:white;
+  display:flex;justify-content:space-around;padding:9px 3px;
+  border-top:1px solid #e9e3d6;z-index:10;
 }
-.bar{height:100%;width:0;background:#c4a44d}
-.hidden{display:none}
-.muted{color:#777;font-size:13px}
-#feedback{padding:12px;border-radius:12px;margin:12px 0}
+.tab{
+  border:0;background:none;color:#89938c;
+  font-size:10px;display:flex;flex-direction:column;
+  align-items:center;gap:3px;padding:4px;
+}
+.tab b{font-size:20px}
+.tab.active{color:var(--green);font-weight:900}
+.progress{height:9px;background:#e9e6dc;border-radius:10px;overflow:hidden}
+.progress div{height:100%;background:var(--gold);border-radius:10px}
+.pill{
+  background:#e9eddf;color:var(--green);border-radius:30px;
+  padding:5px 10px;font-size:10px;font-weight:900;
+}
+.question{
+  background:white;border-radius:20px;padding:20px;
+  border:1px solid #e6dfd1;margin-top:12px;
+}
+.question h2{font-size:21px;line-height:1.3}
+.answer{
+  display:block;width:100%;text-align:left;
+  background:#f6f3eb;border:2px solid transparent;
+  padding:14px;border-radius:12px;margin:9px 0;
+  color:var(--ink);font-weight:700;
+}
+.answer:disabled{opacity:1}
+.answer.correct{border-color:#39845b;background:#e2f2e5}
+.answer.wrong{border-color:#cb6957;background:#f9e5df}
+.feedback{padding:12px;border-radius:12px;margin-top:12px;font-size:13px}
+.hidden{display:none!important}
+select{
+  padding:9px;border:1px solid #ddd5c6;
+  border-radius:10px;background:white;color:var(--ink);
+}
+footer{text-align:center;color:#8b928b;font-size:10px;padding:20px}
 </style>
 </head>
 <body>
+<div class="app">
+
 <header>
- <div class="brand">BOLIVIA · ENGLISH · ADVENTURE</div>
- <h1>Discover Bolivia. 🇧🇴</h1>
- <p>Learn English through the magic of our country.</p>
- <div>⭐ Level <span id="level">1</span></div>
- <div class="progress" style="margin-top:12px">
-  <div class="bar" id="xpbar"></div>
- </div>
+  <div class="topline">
+    <div>
+      <div class="logo">🇧🇴 BOLIVIA <span>ENGLISH TRIP</span></div>
+      <div class="tagline">LEARN ENGLISH. EXPLORE BOLIVIA.</div>
+    </div>
+    <select id="language" onchange="changeLanguage()">
+      <option value="es">ES 🇧🇴</option>
+      <option value="en">EN 🇬🇧</option>
+    </select>
+  </div>
+  <div class="stats">
+    <div class="stat"><strong id="xp">0</strong><small>⭐ XP</small></div>
+    <div class="stat"><strong id="coins">0</strong><small>🪙 COINS</small></div>
+    <div class="stat"><strong id="level">1</strong><small>🏆 LEVEL</small></div>
+  </div>
 </header>
 
-<main>
- <div class="stats">
-  <div class="stat">⭐<strong id="xp">0</strong><small>XP POINTS</small></div>
-  <div class="stat">🏆<strong id="wins">0</strong><small>GAMES</small></div>
-  <div class="stat">🪙<strong id="coins">0</strong><small>COINS</small></div>
- </div>
+<main id="content"></main>
 
- <section class="card" id="home">
-  <div class="muted">YOUR FIRST ADVENTURE</div>
-  <h2>🏙️ Explore La Paz</h2>
-  <p>Discover the city and test your English skills!</p>
-  <p class="muted">5 questions · Beginner level</p>
-  <button class="primary" onclick="startGame()">START PLAYING →</button>
- </section>
-
- <section class="card hidden" id="game">
-  <div class="muted" id="counter">QUESTION 1/5</div>
-  <div class="progress"><div class="bar" id="qbar"></div></div>
-  <h2 id="question"></h2>
-  <p class="muted" id="translation"></p>
-  <div id="options"></div>
-  <div id="feedback" class="hidden"></div>
-  <button class="primary" id="next" onclick="nextQuestion()" disabled>CHECK ANSWER</button>
- </section>
-
- <section class="card hidden" id="result">
-  <h2>🎉 Well done!</h2>
-  <p id="resultText"></p>
-  <h2 id="earned"></h2>
-  <button class="primary" onclick="backHome()">BACK TO HOME</button>
- </section>
-
- <section class="card">
-  <div class="muted">ABOUT THIS PROJECT</div>
-  <h3>Made with curiosity 🇧🇴</h3>
-  <p class="muted">An educational adventure to learn English and discover Bolivia.</p>
- </section>
-</main>
+<nav class="tabs">
+  <button class="tab active" onclick="navigate('home',this)"><b>🏕️</b>Home</button>
+  <button class="tab" onclick="navigate('map',this)"><b>🗺️</b>Explore</button>
+  <button class="tab" onclick="navigate('academy',this)"><b>📚</b>Academy</button>
+  <button class="tab" onclick="navigate('missions',this)"><b>🎯</b>Missions</button>
+  <button class="tab" onclick="navigate('profile',this)"><b>🏆</b>Profile</button>
+</nav>
+<footer>Bolivia English Trip · An educational adventure 🇧🇴</footer>
+</div>
 
 <script>
-const questions=[
- {q:"Where is La Paz?",t:"¿Dónde está La Paz?",o:["In Bolivia","In Brazil","In Peru"],a:0,e:"La Paz is in Bolivia!"},
- {q:"What does mountain mean?",t:"¿Qué significa mountain?",o:["Río","Montaña","Bosque"],a:1,e:"Mountain means montaña."},
- {q:"What is Mi Teleférico?",t:"¿Qué es Mi Teleférico?",o:["A cable car","A boat","A bicycle"],a:0,e:"It is a cable car system."},
- {q:"What is the constitutional capital of Bolivia?",t:"¿Cuál es la capital constitucional?",o:["La Paz","Sucre","Santa Cruz"],a:1,e:"Sucre is Bolivia's constitutional capital."},
- {q:"How do you say gracias in English?",t:"¿Cómo se dice gracias?",o:["Please","Sorry","Thank you"],a:2,e:"Thank you means gracias."}
+const questions = [
+ {level:"Principiante",category:"Vocabulary",q:"How do you say 'montaña' in English?",a:["Mountain","River","Forest","Desert"],correct:0,ex:"Mountain significa montaña."},
+ {level:"Principiante",category:"Vocabulary",q:"What is the English word for 'agua'?",a:["Fire","Water","Earth","Wind"],correct:1,ex:"Water significa agua."},
+ {level:"Principiante",category:"Grammar",q:"Choose the correct sentence:",a:["She are happy.","She am happy.","She is happy.","She be happy."],correct:2,ex:"Con she usamos is."},
+ {level:"Principiante",category:"Vocabulary",q:"What does 'beautiful' mean?",a:["Hermoso","Pequeño","Rápido","Frío"],correct:0,ex:"Beautiful significa hermoso o hermoso/a."},
+ {level:"Principiante",category:"Grammar",q:"Complete: I ___ from Bolivia.",a:["is","am","are","be"],correct:1,ex:"Con I utilizamos am."},
+ {level:"Intermedio",category:"Grammar",q:"Yesterday, I ___ to the market.",a:["go","goes","went","going"],correct:2,ex:"Went es el pasado irregular de go."},
+ {level:"Intermedio",category:"Vocabulary",q:"What does 'journey' mean?",a:["Comida","Viaje","Montaña","Amigo"],correct:1,ex:"Journey significa viaje."},
+ {level:"Intermedio",category:"Grammar",q:"She has ___ English for two years.",a:["study","studied","studying","studies"],correct:1,ex:"Present perfect: has + past participle."},
+ {level:"Intermedio",category:"Culture",q:"La Paz is located in which country?",a:["Peru","Chile","Bolivia","Argentina"],correct:2,ex:"La Paz está en Bolivia."},
+ {level:"Intermedio",category:"Grammar",q:"Choose the correct future sentence:",a:["I will travel tomorrow.","I travels tomorrow.","I traveling tomorrow.","I travel yesterday."],correct:0,ex:"Will + verbo base expresa futuro."},
+ {level:"Avanzado",category:"Grammar",q:"If I had more time, I ___ travel.",a:["will","would","am","did"],correct:1,ex:"Second conditional: If + past, would + verb."},
+ {level:"Avanzado",category:"Vocabulary",q:"What does 'heritage' mean?",a:["Patrimonio","Clima","Camino","Dinero"],correct:0,ex:"Heritage significa patrimonio."},
+ {level:"Avanzado",category:"Grammar",q:"By the time we arrived, the tour ___.",a:["starts","has started","had started","starting"],correct:2,ex:"Past perfect: had + past participle."},
+ {level:"Avanzado",category:"Culture",q:"Salar de Uyuni is famous for its:",a:["Rainforests","Salt flats","Volcanoes only","Beaches"],correct:1,ex:"Es conocido por sus enormes extensiones de sal."}
 ];
 
-let current=0,selected=null,score=0,xp=0,wins=0,coins=0;
+const places = [
+ {name:"La Paz",icon:"🏔️",desc:"Discover the city of the sky.",es:"Descubre la ciudad de los cielos.",word:"Cable car = Teleférico"},
+ {name:"Salar de Uyuni",icon:"🧂",desc:"Explore the world's largest salt flat.",es:"Explora el mayor salar del mundo.",word:"Salt = Sal"},
+ {name:"Lake Titicaca",icon:"🌊",desc:"Discover the highest navigable lake.",es:"Descubre el lago navegable de gran altitud.",word:"Lake = Lago"},
+ {name:"Santa Cruz",icon:"🌴",desc:"Explore the tropical east.",es:"Explora el oriente tropical.",word:"Forest = Bosque"},
+ {name:"Cochabamba",icon:"🌄",desc:"Discover the city of eternal spring.",es:"Descubre la ciudad de la eterna primavera.",word:"Spring = Primavera"},
+ {name:"Potosí",icon:"⛏️",desc:"Explore a historic mining city.",es:"Explora una ciudad minera histórica.",word:"Silver = Plata"},
+ {name:"Sucre",icon:"🏛️",desc:"Discover Bolivia's constitutional capital.",es:"Descubre la capital constitucional de Bolivia.",word:"History = Historia"},
+ {name:"Madidi",icon:"🐒",desc:"Explore the Amazon rainforest.",es:"Explora la selva amazónica.",word:"Wildlife = Vida silvestre"}
+];
 
-function show(id){
- document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
- document.getElementById(id).classList.remove("hidden");
+let data = JSON.parse(localStorage.getItem("bet_progress") || '{"xp":0,"coins":0,"answered":0,"correct":0,"visited":[]}');
+let currentQuestions=[];
+let position=0;
+let points=0;
+let locked=false;
+let currentPage="home";
+let lang="es";
+
+function save(){
+ localStorage.setItem("bet_progress",JSON.stringify(data));
+ updateStats();
 }
-function startGame(){
- current=0;score=0;show("game");render();
+function updateStats(){
+ document.getElementById("xp").textContent=data.xp;
+ document.getElementById("coins").textContent=data.coins;
+ document.getElementById("level").textContent=Math.floor(data.xp/100)+1;
 }
-function render(){
- let q=questions[current];
- selected=null;
- document.getElementById("counter").textContent=`QUESTION ${current+1}/5`;
- document.getElementById("qbar").style.width=((current+1)/5*100)+"%";
- document.getElementById("question").textContent=q.q;
- document.getElementById("translation").textContent=q.t;
- document.getElementById("feedback").classList.add("hidden");
- let box=document.getElementById("options");
- box.innerHTML="";
- q.o.forEach((answer,i)=>{
-  let b=document.createElement("button");
-  b.className="option";
-  b.textContent=answer;
-  b.onclick=()=>{
-   selected=i;
-   box.querySelectorAll("button").forEach(x=>x.classList.remove("selected"));
-   b.classList.add("selected");
-   document.getElementById("next").disabled=false;
-   document.getElementById("next").textContent="CHECK ANSWER";
-  };
-  box.appendChild(b);
+function changeLanguage(){
+ lang=document.getElementById("language").value;
+ render(currentPage);
+}
+function navigate(page,button){
+ currentPage=page;
+ document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+ if(button)button.classList.add("active");
+ render(page);
+}
+function render(page){
+ const c=document.getElementById("content");
+ if(page==="home"){
+ c.innerHTML=`
+ <section class="hero">
+ <small>YOUR ADVENTURE STARTS HERE</small>
+ <h2>${lang==="es"?"¡Tu aventura por Bolivia comienza!":"Your Bolivian adventure begins!"}</h2>
+ <p>${lang==="es"?"Aprende inglés mientras descubres los tesoros de Bolivia.":"Learn English while discovering Bolivia's treasures."}</p>
+ <button class="primary" onclick="navigate('map')">${lang==="es"?"EXPLORAR →":"EXPLORE →"}</button>
+ </section>
+ <div class="section-title">${lang==="es"?"¡Bienvenido, explorador!":"Welcome, explorer!"}</div>
+ <p class="sub">${lang==="es"?"Tu próxima aventura te espera.":"Your next adventure awaits."}</p>
+ <div class="card">
+ <div class="row between"><b>⭐ ${lang==="es"?"Tu experiencia":"Your experience"}</b><span class="pill">LEVEL ${Math.floor(data.xp/100)+1}</span></div>
+ <p style="margin:12px 0 8px">${data.xp%100}/100 XP</p>
+ <div class="progress"><div style="width:${data.xp%100}%"></div></div>
+ </div>
+ <div class="section-title">${lang==="es"?"Elige tu camino":"Choose your path"}</div>
+ ${homeCard("🗺️","Explore Bolivia","Discover 8 destinations.","map")}
+ ${homeCard("📚","English Academy","Learn vocabulary and grammar.","academy")}
+ ${homeCard("🎯","Daily Missions","Complete challenges and earn XP.","missions")}
+ <div class="card"><b>💡 Word of the day</b><h2>Adventure</h2><p>${lang==="es"?"Aventura.":"An exciting experience."}</p></div>`;
+ }
+ if(page==="map"){
+ c.innerHTML=`<div class="section-title">🗺️ Explore Bolivia</div>
+ <p class="sub">${lang==="es"?"Elige un destino y aprende nuevas palabras.":"Choose a destination and learn new words."}</p>
+ <div class="hero"><small>DISCOVER BOLIVIA</small><h2>8 destinations. One adventure.</h2><p>Travel through culture, nature and history.</p></div>
+ ${places.map((p,i)=>`<div class="card"><div class="row"><div class="destination-icon">${p.icon}</div><div style="flex:1"><h3>${p.name}</h3><p>${lang==="es"?p.es:p.desc}</p></div><button class="small-btn" onclick="visit(${i})">Explore</button></div></div>`).join("")}`;
+ }
+ if(page==="academy"){
+ c.innerHTML=`<div class="section-title">📚 English Academy</div>
+ <p class="sub">${lang==="es"?"Aprende a tu ritmo.":"Learn at your own pace."}</p>
+ <div class="card"><h3>Choose your difficulty</h3>
+ <p style="margin:8px 0 14px">Start from the beginning or challenge yourself.</p>
+ <button class="small-btn" onclick="startQuiz('Principiante')">🌱 Beginner</button>
+ <button class="small-btn" onclick="startQuiz('Intermedio')">🔥 Intermediate</button>
+ <button class="small-btn" onclick="startQuiz('Avanzado')">⚡ Advanced</button>
+ <button class="small-btn" onclick="startQuiz('Todos')">🎲 All levels</button></div>
+ <div class="section-title">Learning topics</div>
+ ${homeCard("🔤","Vocabulary","Learn new English words.","academy")}
+ ${homeCard("📝","Grammar","Practice English grammar.","academy")}
+ ${homeCard("🇧🇴","Bolivian culture","Learn about your country in English.","academy")}
+ <div class="card"><b>📖 Study tip</b><p style="margin-top:8px">Practice a little every day. Consistency is your superpower!</p></div>`;
+ }
+ if(page==="missions"){
+ c.innerHTML=`<div class="section-title">🎯 Adventure Missions</div>
+ <p class="sub">Complete challenges and earn rewards.</p>
+ <div class="card"><div class="row between"><b>🌱 First steps</b><span class="pill">+20 XP</span></div><p style="margin:8px 0">Answer your first question.</p><button class="small-btn" onclick="startQuiz('Principiante')">Start</button></div>
+ <div class="card"><div class="row between"><b>🧭 Explorer</b><span class="pill">+30 XP</span></div><p style="margin:8px 0">Discover a destination in Bolivia.</p><button class="small-btn" onclick="navigate('map')">Explore</button></div>
+ <div class="card"><div class="row between"><b>📚 Knowledge seeker</b><span class="pill">+50 XP</span></div><p style="margin:8px 0">Answer five questions correctly.</p><button class="small-btn" onclick="startQuiz('Todos')">Play</button></div>
+ <div class="card"><b>🏅 Your achievements</b><p style="margin-top:8px">Questions answered: ${data.answered}</p><p>Destinations discovered: ${data.visited.length}</p></div>`;
+ }
+ if(page==="profile"){
+ c.innerHTML=`<div class="section-title">🏆 Explorer Profile</div>
+ <div class="hero"><small>YOUR ADVENTURE CARD</small><h2>Bolivia Explorer</h2><p>Every word learned is another step in your journey.</p></div>
+ <div class="card"><h3>⭐ Experience</h3><h2>${data.xp} XP</h2><div class="progress"><div style="width:${data.xp%100}%"></div></div><p style="margin-top:8px">Level ${Math.floor(data.xp/100)+1}</p></div>
+ <div class="card"><h3>🪙 Coins</h3><h2>${data.coins}</h2></div>
+ <div class="card"><h3>📚 Learning statistics</h3><p>Questions answered: ${data.answered}</p><p style="margin-top:7px">Correct answers: ${data.correct}</p><p style="margin-top:7px">Destinations discovered: ${data.visited.length}</p></div>
+ <div class="card"><h3>🏅 Achievements</h3><p>${data.answered>=1?"🏅 First question completed":"🔒 Complete your first question"}</p><p style="margin-top:8px">${data.visited.length>=1?"🧭 First destination discovered":"🔒 Explore your first destination"}</p><p style="margin-top:8px">${data.correct>=5?"⭐ Five correct answers":"🔒 Get five correct answers"}</p></div>
+ <div class="card"><button class="small-btn" onclick="resetProgress()">Reset progress</button><p style="margin-top:8px">This deletes your saved progress on this device.</p></div>`;
+ }
+ updateStats();
+}
+function homeCard(icon,title,desc,page){
+ return `<div class="card row" onclick="navigate('${page}')" style="cursor:pointer"><div class="destination-icon">${icon}</div><div><h3>${title}</h3><p>${desc}</p></div><span style="margin-left:auto">→</span></div>`;
+}
+function visit(i){
+ const p=places[i];
+ if(!data.visited.includes(i)){
+ data.visited.push(i);data.xp+=20;data.coins+=5;save();
+ }
+ const c=document.getElementById("content");
+ c.innerHTML=`<button class="small-btn" onclick="navigate('map')">← Back to map</button>
+ <div class="hero" style="margin-top:15px"><div style="font-size:48px">${p.icon}</div><small>DESTINATION UNLOCKED</small><h2>${p.name}</h2><p>${p.desc}</p></div>
+ <div class="card"><h3>📖 Vocabulary stop</h3><h2>${p.word}</h2><p>Learn this word and remember it on your journey.</p></div>
+ <div class="card"><h3>🎯 Mini challenge</h3><p>Can you use this new word in an English sentence?</p><button class="small-btn" onclick="startQuiz('Todos')">Practice English</button></div>
+ <div class="feedback">🎉 You discovered ${p.name}! +20 XP and +5 coins.</div>`;
+}
+function startQuiz(level){
+ currentQuestions=questions.filter(q=>level==="Todos"||q.level===level);
+ currentQuestions=[...currentQuestions].sort(()=>Math.random()-.5).slice(0,5);
+ position=0;points=0;locked=false;
+ showQuestion();
+}
+function showQuestion(){
+ const q=currentQuestions[position];
+ const c=document.getElementById("content");
+ c.innerHTML=`<button class="small-btn" onclick="navigate('academy')">← Exit quiz</button>
+ <div class="section-title">🎯 Adventure Challenge</div>
+ <p class="sub">Question ${position+1} of ${currentQuestions.length} · ${q.level} · ${q.category}</p>
+ <div class="progress"><div style="width:${position/currentQuestions.length*100}%"></div></div>
+ <div class="question"><span class="pill">${q.level}</span><h2>${q.q}</h2>
+ ${q.a.map((a,i)=>`<button class="answer" id="answer${i}" onclick="answer(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join("")}
+ <div id="feedback"></div>
+ <button id="next" class="primary hidden" style="width:100%;margin-top:15px" onclick="nextQuestion()">Continue →</button></div>`;
+}
+function answer(i){
+ if(locked)return;
+ locked=true;
+ const q=currentQuestions[position];
+ const correct=i===q.correct;
+ document.querySelectorAll(".answer").forEach((b,index)=>{
+ b.disabled=true;
+ if(index===q.correct)b.classList.add("correct");
+ else if(index===i)b.classList.add("wrong");
  });
- document.getElementById("next").disabled=true;
- document.getElementById("next").textContent="CHECK ANSWER";
+ data.answered++;
+ if(correct){
+ points++;data.correct++;data.xp+=10;data.coins+=3;
+ }else{
+ data.xp+=2;
+ }
+ save();
+ document.getElementById("feedback").innerHTML=`<div class="feedback" style="background:${correct?"#e2f2e5":"#f9e5df"}">${correct?"✅ Correct! +10 XP and +3 coins.":"❌ Not quite. +2 XP."}<br>${q.ex}</div>`;
+ document.getElementById("next").classList.remove("hidden");
 }
 function nextQuestion(){
- if(selected===null)return;
- let q=questions[current];
- let f=document.getElementById("feedback");
- if(f.classList.contains("hidden")){
-  let correct=selected===q.a;
-  if(correct)score++;
-  f.textContent=(correct?"✓ Correct! ":"✗ Not quite. ")+q.e;
-  f.style.background=correct?"#e2f3df":"#f8e9df";
-  f.classList.remove("hidden");
-  document.querySelectorAll("#options button").forEach(b=>b.disabled=true);
-  document.getElementById("next").textContent=current===4?"SEE RESULTS":"NEXT QUESTION";
- }else{
-  current++;
-  if(current<questions.length)render();
-  else finish();
+ position++;
+ if(position<currentQuestions.length)showQuestion();
+ else showResults();
+}
+function showResults(){
+ document.getElementById("content").innerHTML=`
+ <div class="hero"><small>MISSION COMPLETE</small><h2>🎉 Great adventure!</h2><p>You finished your English challenge.</p></div>
+ <div class="card" style="text-align:center"><h2>${points}/${currentQuestions.length}</h2><p>Correct answers</p><h3>⭐ +${points*10+(currentQuestions.length-points)*2} XP earned</h3><p>Keep practicing to improve your English!</p></div>
+ <button class="primary" style="width:100%" onclick="navigate('academy')">Play again</button>
+ <button class="small-btn" style="width:100%;margin-top:10px" onclick="navigate('profile')">View my profile</button>`;
+}
+function resetProgress(){
+ if(confirm("Are you sure you want to delete all your progress?")){
+ data={xp:0,coins:0,answered:0,correct:0,visited:[]};
+ save();navigate('profile');
  }
 }
-function finish(){
- let earned=score*20;
- xp+=earned;
- coins+=score*5;
- wins++;
- document.getElementById("xp").textContent=xp;
- document.getElementById("coins").textContent=coins;
- document.getElementById("wins").textContent=wins;
- document.getElementById("level").textContent=Math.floor(xp/200)+1;
- document.getElementById("xpbar").style.width=(xp%200/2)+"%";
- document.getElementById("resultText").textContent=`You answered ${score} out of 5 questions correctly!`;
- document.getElementById("earned").textContent="+"+earned+" XP";
- show("result");
-}
-function backHome(){show("home")}
+render("home");
+updateStats();
 </script>
 </body>
 </html>
